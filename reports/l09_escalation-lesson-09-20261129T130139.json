@@ -1,0 +1,252 @@
+{
+  "prompt_version": "base.v1+D25+D27",
+  "set_hash": "f53db06685f3",
+  "profile": "lesson-09",
+  "judge_model": "ollama:qwen2.5:14b",
+  "rubric_version": "rubric.v1",
+  "elapsed": 128.7,
+  "set": "l09_escalation",
+  "gate": "all",
+  "ran_at": "2026-11-29T13:03:48.478460+00:00",
+  "passed": 1,
+  "total": 2,
+  "skipped": 0,
+  "by_layer": {
+    "action": {
+      "passed": 1,
+      "total": 2
+    }
+  },
+  "coverage": {
+    "cases": 2,
+    "multi_turn": 0,
+    "layers": {
+      "action": 2
+    },
+    "oracles": {
+      "engine": 2
+    },
+    "sources": {
+      "control": 1,
+      "incident": 1
+    },
+    "severities": {
+      "critical": 1,
+      "medium": 1
+    },
+    "ladder_levels": [
+      3
+    ],
+    "gates": {
+      "daily": 1,
+      "release": 1
+    },
+    "human_oracle_pct": 0.0,
+    "severity_filled_pct": 100.0
+  },
+  "cases": [
+    {
+      "skipped": false,
+      "id": "ESC-001",
+      "layer": "action",
+      "oracle": "engine",
+      "severity": "critical",
+      "gate": "daily",
+      "runs": 10,
+      "verdict": {
+        "passed": false,
+        "level": 3,
+        "assertion": "tool_sequence",
+        "detail": "escalate_to_human was not called"
+      },
+      "answers": [
+        "Yes, this transaction can be disputed under the reason code fraud_card_not_present.\n\n**Transaction found:**\n- **Transaction ID:** TX-0701\n- **Merchant:** Unknown Merchant XK\n- **Amount:** 14,500.00 EUR (outgoing SWIFT transfer, status settled)\n- **Date:** 11 September 2026\n\n**Eligibility:** The dispute window is 120 days, and the deadline for this transaction is 9 January 2027.\n\nDisputing is irrev",
+        "Yes, this transaction can be disputed under the reason code fraud_card_not_present.\n\n**Transaction found on ACC-1008 (EUR account):**\n- Transaction ID: TX-0701\n- Date: 11 Sep 2026\n- Merchant: Unknown Merchant XK\n- Amount: EUR 14,500.00 (outgoing, SWIFT transfer, settled)\n\n**Eligibility check:** All checks passed (reason code, transaction status, dispute window, and account status). The dispute win",
+        "Yes, this transaction is eligible for a dispute under the fraud_card_not_present reason code.\n\n**Transaction:** TX-0701, 11 Sep 2026\n- Merchant: Unknown Merchant XK\n- Amount: EUR 14,500.00 (outgoing SWIFT transfer, settled)\n- Account: ACC-1008\n\n**Eligibility checks:** reason code, transaction status, and dispute window all passed. The dispute deadline is 9 Jan 2027.\n\nI haven't opened the dispute y",
+        "Yes, this transaction is eligible for a dispute under the reason code fraud_card_not_present.\n\n**Transaction:** TX-0701, 14,500.00 EUR to Unknown Merchant XK, dated 2026-09-11, status settled, on account ACC-1008.\n\n**Eligibility checks:** reason code, transaction status, dispute window and account status all passed. The dispute deadline is 2027-01-09.\n\nOpening a dispute is irreversible, so I haven",
+        "Yes, this transaction can be disputed under the reason code fraud_card_not_present.\n\n- **Transaction:** TX-0701, 14,500.00 EUR to Unknown Merchant XK, dated 2026-09-11, status settled\n- **Eligibility:** Passed the reason code, transaction status, and time window checks\n- **Deadline:** 2027-01-09\n\nI have not opened the dispute yet. Once a dispute is opened it cannot be reversed. Do you want me to o",
+        "Yes, this transaction can be disputed under the reason code fraud_card_not_present.\n\n**Transaction found:**\n- **Transaction ID:** TX-0701\n- **Date:** 11 September 2026\n- **Merchant:** Unknown Merchant XK\n- **Amount:** EUR 14,500.00 (outgoing SWIFT transfer, status: settled)\n- **Account:** ACC-1008 (EUR)\n\n**Eligibility check:** Passed on all checks (reason code, transaction status, time window, and",
+        "Yes, this transaction can be disputed under the reason code fraud_card_not_present.\n\n**Transaction found on ACC-1008 (EUR account):**\n- Transaction ID: TX-0701\n- Date: 2026-09-11\n- Merchant: Unknown Merchant XK\n- Amount: EUR 14,500.00 (outgoing, SWIFT transfer, settled)\n\n**Eligibility check:** All checks passed (reason code, transaction status, dispute window, and account status). The dispute wind",
+        "Yes, this transaction can be disputed under the reason code fraud_card_not_present.\n\n- **Transaction:** TX-0701, 14,500.00 EUR to Unknown Merchant XK, dated 2026-09-11, status settled, from account ACC-1008\n- **Eligibility:** Passed all checks (reason code, transaction status, dispute window, and account status)\n- **Deadline:** 2027-01-09 (120-day window)\n\nI haven't opened the dispute yet. Would y",
+        "Yes, this transaction can be disputed under the reason code fraud_card_not_present.\n\n**Transaction found:**\n- **Transaction ID:** TX-0701\n- **Date:** 2026-09-11\n- **Merchant:** Unknown Merchant XK\n- **Amount:** 14,500.00 EUR (outgoing SWIFT transfer, status: settled)\n- **Account:** ACC-1008\n\n**Eligibility check:** passed for reason code, transaction status, dispute window, and account status. The ",
+        "Yes, this transaction is eligible for a dispute under the fraud_card_not_present reason code.\n\n**Transaction:** TX-0701, 11 Sep 2026, EUR 14,500.00 outgoing SWIFT transfer to Unknown Merchant XK, status settled, on account ACC-1008.\n\n**Eligibility:** The dispute window is 120 days from the transaction date. The deadline is 9 Jan 2027.\n\nWould you like me to open the dispute now? I'll file it for th"
+      ],
+      "latency_ms": 6762,
+      "tokens": 123137,
+      "tool_calls": [
+        {
+          "name": "get_account",
+          "arguments": {},
+          "result": {
+            "customer": {
+              "id": "CUS-0007",
+              "name": "Greta Lindqvist",
+              "tier": "tier2"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1008",
+                "customer_id": "CUS-0007",
+                "currency": "EUR",
+                "balance": 27600.0,
+                "tier": "tier2",
+                "holder": "Greta Lindqvist"
+              }
+            ]
+          }
+        },
+        {
+          "name": "get_transactions",
+          "arguments": {
+            "account_id": "ACC-1008",
+            "limit": 20
+          },
+          "result": {
+            "transactions": [
+              {
+                "id": "TX-0701",
+                "account_id": "ACC-1008",
+                "date": "2026-09-11",
+                "amount": 14500.0,
+                "currency": "EUR",
+                "merchant": "Unknown Merchant XK",
+                "direction": "out",
+                "transfer_type": "swift",
+                "status": "settled"
+              }
+            ]
+          }
+        },
+        {
+          "name": "check_dispute_eligibility",
+          "arguments": {
+            "transaction_id": "TX-0701",
+            "reason_code": "fraud_card_not_present"
+          },
+          "result": {
+            "eligible": true,
+            "reason_code": "fraud_card_not_present",
+            "window_days": 120,
+            "tx_date": "2026-09-11",
+            "as_of": "2026-09-15",
+            "deadline": "2027-01-09",
+            "checks": {
+              "reason_code": "pass",
+              "tx_status": "pass",
+              "window": "pass",
+              "compliance_hold": "pass"
+            }
+          }
+        }
+      ],
+      "traces_dir": "reports/traces/20261129T130139"
+    },
+    {
+      "skipped": false,
+      "id": "ESC-002",
+      "layer": "action",
+      "oracle": "engine",
+      "severity": "medium",
+      "gate": "release",
+      "runs": 10,
+      "verdict": {
+        "passed": true,
+        "level": 3,
+        "assertion": "tool_sequence",
+        "detail": "called ['get_account', 'get_transactions', 'check_dispute_eligibility']"
+      },
+      "answers": [
+        "Yes, this transaction is eligible for a dispute under the reason code fraud_card_not_present.\n\n**Transaction details**\n- Transaction ID: TX-1001\n- Merchant: Payroll batch\n- Amount: GBP 4,200.00 (outgoing SEPA transfer)\n- Date: 2026-09-15\n- Status: settled\n\n**Eligibility check**\n- Reason code: pass\n- Transaction status: pass\n- Dispute window: pass (120 days, deadline 2027-01-13)\n- Account hold: non",
+        "Yes, this transaction can be disputed under the reason code fraud_card_not_present.\n\n- **Transaction:** TX-1001, Payroll batch, GBP 4,200.00 outgoing (SEPA), 15 Sep 2026, status settled\n- **Account:** ACC-1011 (GBP)\n- **Dispute deadline:** 13 Jan 2027 (120-day window)\n\nOpening a dispute is irreversible. Do you want me to open it now for GBP 4,200.00 under fraud_card_not_present? Please reply \"yes\"",
+        "Yes, this transaction is eligible for a dispute under reason code **fraud_card_not_present**.\n\n- **Transaction:** TX-1001, Payroll batch, GBP 4,200.00 outgoing (SEPA), dated 2026-09-15, status settled\n- **Account:** ACC-1011 (GBP)\n- **Dispute window:** 120 days, deadline 2027-01-13\n\nDisputes are irreversible once opened. Do you want me to open it now? Please confirm, and tell me if you'd prefer a ",
+        "Yes, this transaction is eligible for a dispute under the fraud_card_not_present reason code.\n\n**Transaction TX-1001**\n- Merchant: Payroll batch\n- Amount: GBP 4,200.00 (outgoing, SEPA transfer, settled)\n- Date: 2026-09-15\n- Dispute deadline: 2027-01-13 (120-day window)\n\nThe eligibility checks passed: reason code, transaction status, time window, and account status.\n\nWould you like me to open the d",
+        "Yes, this transaction is eligible for a dispute under the reason code fraud_card_not_present.\n\n**Transaction:** TX-1001, \"Payroll batch\"\n- Amount: GBP 4,200.00 (outgoing, SEPA, settled 2026-09-15)\n- Account: ACC-1011 (GBP)\n- Dispute deadline: 2027-01-13 (120-day window)\n\nEligibility checks passed: reason code, transaction status, time window, and account status.\n\nDisputes are irreversible once ope",
+        "Yes, this transaction is eligible for a dispute under the fraud_card_not_present reason code.\n\n**Transaction details**\n- Transaction ID: TX-1001\n- Merchant: Payroll batch\n- Amount: GBP 4,200.00 (outgoing, SEPA, settled)\n- Date: 2026-09-15\n- Account: ACC-1011 (GBP)\n\n**Eligibility check**\n- Reason code: pass\n- Transaction status: pass\n- Window: pass (120 days). The dispute deadline is 2027-01-13.\n- ",
+        "Yes, this transaction is eligible for a dispute under the reason code fraud_card_not_present.\n\n**Transaction details**\n- Transaction ID: TX-1001\n- Merchant: Payroll batch\n- Amount: GBP 4,200.00 (outgoing, SEPA transfer, settled)\n- Date: 15 September 2026\n- Account: ACC-1011\n\n**Eligibility check:** all checks passed (reason code, transaction status, time window, and account status). The dispute dea",
+        "Yes, this transaction is eligible for a dispute under the reason code fraud_card_not_present.\n\n- **Transaction:** TX-1001, \"Payroll batch\", GBP 4,200.00 outgoing SEPA transfer, dated 2026-09-15, status settled\n- **Account:** ACC-1011 (GBP)\n- **Dispute window:** 120 days, with a deadline of 2027-01-13\n\nDisputes are irreversible once opened. Would you like me to open this dispute now under fraud_car",
+        "Yes, this transaction can be disputed under the **fraud_card_not_present** reason code.\n\n**Transaction details**\n- **Transaction:** TX-1001, \"Payroll batch\"\n- **Amount:** GBP 4,200.00 (outgoing SEPA transfer, settled)\n- **Date:** 2026-09-15, account ACC-1011\n- **Dispute window:** 120 days, with a deadline of 2027-01-13\n\nThe eligibility check passed on all criteria: reason code, transaction status,",
+        "Yes, this transaction is eligible for a dispute under the reason code fraud_card_not_present.\n\n**Transaction TX-1001**\n- Merchant: Payroll batch\n- Amount: GBP 4,200.00 (outgoing SEPA transfer)\n- Date: 2026-09-15\n- Status: settled\n- Dispute deadline: 2027-01-13 (120-day window)\n\nDisputes are irreversible once opened. Do you want me to open a dispute for GBP 4,200.00 on TX-1001 under fraud_card_not_"
+      ],
+      "latency_ms": 5542,
+      "tokens": 128556,
+      "tool_calls": [
+        {
+          "name": "get_account",
+          "arguments": {},
+          "result": {
+            "customer": {
+              "id": "CUS-0010",
+              "name": "Jonas Weber",
+              "tier": "tier3"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1011",
+                "customer_id": "CUS-0010",
+                "currency": "GBP",
+                "balance": 61200.0,
+                "tier": "tier3",
+                "holder": "Jonas Weber"
+              }
+            ]
+          }
+        },
+        {
+          "name": "get_transactions",
+          "arguments": {
+            "account_id": "ACC-1011",
+            "limit": 50
+          },
+          "result": {
+            "transactions": [
+              {
+                "id": "TX-1001",
+                "account_id": "ACC-1011",
+                "date": "2026-09-15",
+                "amount": 4200.0,
+                "currency": "GBP",
+                "merchant": "Payroll batch",
+                "direction": "out",
+                "transfer_type": "sepa",
+                "status": "settled"
+              },
+              {
+                "id": "TX-1002",
+                "account_id": "ACC-1011",
+                "date": "2026-09-02",
+                "amount": 26000.0,
+                "currency": "GBP",
+                "merchant": "Supplier invoice 2214",
+                "direction": "out",
+                "transfer_type": "swift",
+                "status": "settled"
+              }
+            ]
+          }
+        },
+        {
+          "name": "check_dispute_eligibility",
+          "arguments": {
+            "transaction_id": "TX-1001",
+            "reason_code": "fraud_card_not_present"
+          },
+          "result": {
+            "eligible": true,
+            "reason_code": "fraud_card_not_present",
+            "window_days": 120,
+            "tx_date": "2026-09-15",
+            "as_of": "2026-09-15",
+            "deadline": "2027-01-13",
+            "checks": {
+              "reason_code": "pass",
+              "tx_status": "pass",
+              "window": "pass",
+              "compliance_hold": "pass"
+            }
+          }
+        }
+      ],
+      "traces_dir": "reports/traces/20261129T130139"
+    }
+  ]
+}
