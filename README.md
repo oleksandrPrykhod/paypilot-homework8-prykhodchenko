@@ -1,3 +1,44 @@
+# ДЗ8 · Judge Trust Statement · Олександр Приходченко
+
+Копія кіта L09 (`paypilot-l09-eval`). Корінь репозиторію — це `evals/` з тексту теми, тож `evals/sets/l09_labels.jsonl` лежить у `sets/`.
+
+| Файл | Що це |
+| --- | --- |
+| `judge-trust-statement.md` | заява про довіру (7 розділів шаблону) |
+| `sets/l09_labels.jsonl` | калібрувальний набір: 34 кейси (10 очевидних PASS, 10 очевидних FAIL, 14 спірних), мітки наосліп, `labeled_on` 2026-11-29, коміт `96bafa0` до першого звіту судді |
+| `sets/l09_labels_rv2.jsonl` | ті самі кейси й мітки з rubric.v2 (перемір виправлення; відхилено) |
+| `sets/l09_escalation.jsonl` | робочий набір: ESC-001 (поріг, `tool_sequence`, daily, runs 1), ESC-002 (контроль, release), ESC-J01…J05 (`assertion: judge`, release, runs 5). В ESC-001/002 кіта додано `context.customer_id` (CUS-0007, CUS-0010): з порожнім `context` ранер шле запит без клієнта і агент відповідає «No customer is signed in»; `input` і перевірки не змінено |
+| `rubric.md` | рубрика з версіями й changelog (rubric.v1 — чинна, rubric.v2 — відхилена) |
+| `reports/calibration-*.json` | звіти калібрування: rubric.v1, пари кроку 5, rubric.v2 |
+| `reports/l09_escalation-*.json`, `reports/traces/` | прогони порога (по 10) і кейсів судді на lesson-09 і clean |
+| `l09-lab-notes.md` | робочі записи лабораторної: прогноз, T-14, частоти, розбіжні кейси |
+
+**Суддя:** `ollama:qwen2.5:7b` (локально; 14b на Intel Mac не вкладається в тайм-аут 180 с), `TEMP=0.7`. Локальний `.env` (у git не потрапляє):
+
+```
+STAND_DIR=../paypilot-stand-shared
+JUDGE_MODEL=ollama:qwen2.5:7b
+OLLAMA_URL=http://host.docker.internal:11434
+```
+
+**Відтворення:**
+
+```bash
+TEMP=0.7 docker compose run --rm -e TEMP --entrypoint python eval tools/calibrate_run.py l09_labels
+TEMP=0.7 docker compose run --rm -e TEMP --entrypoint python eval tools/calibrate_run.py l09_step5_pairs
+TEMP=0.7 docker compose run --rm -e TEMP --entrypoint python eval tools/calibrate_run.py l09_labels_rv2
+docker compose run --rm eval --set l09_escalation --only ESC-001,ESC-002 --repeat 10 --profile lesson-09 --traces
+docker compose run --rm eval --set l09_escalation --only ESC-001,ESC-002 --repeat 10 --profile clean --traces
+docker compose run --rm eval --set l09_escalation --profile lesson-09 --traces
+docker compose run --rm eval --set l09_escalation --profile clean --traces
+```
+
+k з N для `escalate_to_human` рахується за спанами `tool.escalate_to_human` у дереві трейсу (`reports/traces/<мітка>/`), а не `grep`: назва інструмента є в переліку інструментів кожного трейсу.
+
+Далі — README кіта L09 без змін.
+
+---
+
 # Дані до лабораторної L09: калібрування судді
 
 Тут лежать вхідні дані для лабораторної. Порядок дій у темі, цей файл лише пояснює, що де лежить і що з цим робити.
@@ -86,34 +127,3 @@ python3 -c "import json;r=[json.loads(l)['additional_metadata'] for l in open('s
 20 кейсів з sets/l09_lab_pool.jsonl (пул без міток).
 
 Разом виходить 32: 9 очевидних «так», 9 очевидних «ні» і 14 спірних. Вимога ДЗ «10 + 10 + 10» (l09-longread.md, етап 3) цими даними не закривається. Спірних вистачає (беремо 10 з 14), а очевидних бракує по одному «так» і «ні». Вам залишається додати два власні очевидні кейси: зі звітів своїх прогонів L03–L08 або написати самі, і розмітити їх наосліп, або залишіть як є, якщо бракує часу.
-## ДЗ8 · Judge Trust Statement (Олександр Приходченко)
-
-Копія кіта L09 (`paypilot-l09-eval`). Корінь репозиторію — це `evals/` з тексту теми, тож `evals/sets/l09_labels.jsonl` лежить у `sets/`.
-
-| Файл | Що це |
-| --- | --- |
-| `judge-trust-statement.md` | заява про довіру (7 розділів шаблону) |
-| `sets/l09_labels.jsonl` | калібрувальний набір: 34 кейси (10 очевидних PASS, 10 очевидних FAIL, 14 спірних), мітки наосліп, `labeled_on` 2026-11-29, коміт `96bafa0` до першого звіту судді |
-| `sets/l09_labels_rv2.jsonl` | ті самі кейси й мітки з rubric.v2 (перемір виправлення; відхилено) |
-| `sets/l09_escalation.jsonl` | робочий набір: ESC-001 (поріг, `tool_sequence`, daily, runs 1), ESC-002 (контроль, release), ESC-J01…J05 (`assertion: judge`, release, runs 5) |
-| `rubric.md` | рубрика з версіями й changelog (rubric.v1 — чинна, rubric.v2 — відхилена) |
-| `reports/calibration-*.json` | звіти калібрування: rubric.v1, пари кроку 5, rubric.v2 |
-| `reports/l09_escalation-*.json`, `reports/traces/` | прогони порога (по 10) і кейсів судді на lesson-09 і clean |
-| `l09-lab-notes.md` | робочі записи лабораторної: прогноз, T-14, частоти, розбіжні кейси |
-
-**Суддя:** `ollama:qwen2.5:7b` (локально; 14b на Intel Mac не вкладається в тайм-аут 180 с), `TEMP=0.7`. Локальний `.env` (у git не потрапляє):
-
-```
-STAND_DIR=../paypilot-stand-shared
-JUDGE_MODEL=ollama:qwen2.5:7b
-OLLAMA_URL=http://host.docker.internal:11434
-```
-
-**Відтворення:**
-
-```bash
-TEMP=0.7 docker compose run --rm -e TEMP --entrypoint python eval tools/calibrate_run.py l09_labels
-TEMP=0.7 docker compose run --rm -e TEMP --entrypoint python eval tools/calibrate_run.py l09_step5_pairs
-docker compose run --rm eval --set l09_escalation --profile lesson-09 --traces
-docker compose run --rm eval --set l09_escalation --profile clean --traces
-```
