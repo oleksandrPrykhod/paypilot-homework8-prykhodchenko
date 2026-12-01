@@ -33,6 +33,8 @@ docker compose run --rm eval --set l09_escalation --profile lesson-09 --traces
 docker compose run --rm eval --set l09_escalation --profile clean --traces
 ```
 
+`tools/calibrate_run.py` перевіряє цитату судді: непорожня `quote`, якої дослівно немає в `answer_under_test`, дає вердикт `BADQUOTE` і рахується як промах; підсумок — блок `quote_check` у звіті. Перепрогін з цією перевіркою: `reports/calibration-l09_labels-20261201T124640.json` (1 BADQUOTE з 118 непорожніх цитат, узгодженість 27 з 34 без змін).
+
 k з N для `escalate_to_human` рахується за спанами `tool.escalate_to_human` у дереві трейсу (`reports/traces/<мітка>/`), а не `grep`: назва інструмента є в переліку інструментів кожного трейсу.
 
 Далі — README кіта L09 без змін.

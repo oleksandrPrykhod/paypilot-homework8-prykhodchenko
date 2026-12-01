@@ -5,6 +5,11 @@
   docker compose run --rm --entrypoint python eval tools/calibrate_run.py l09_labels
   (JUDGE_MODEL у .env; необов'язково: RUNS=5, TEMP=0.7, GROUP_BY_DISPUTED=1)
 
+Перевірка цитати (ДЗ8, за коментарем ментора): непорожня `quote`, якої дослівно
+немає в `answer_under_test`, робить вердикт виклику BADQUOTE — він ніколи не збігається
+з міткою, тобто рахується як промах. Порожня цитата валідна: PASS за запереченим
+критерієм («does not…») спирається на відсутність, цитувати нічого.
+
 Чому не runner.py: для assertion "judge" ранер судить свіжу відповідь агента на `input`
 і бере лише останній з runs. Тут судиться саме `answer_under_test`.
 """
@@ -27,6 +32,11 @@ def wilson(k, n, z=1.96):
     return p, c - h, c + h, h
 
 
+def quote_valid(quote: str, answer: str) -> bool:
+    """Порожня цитата валідна; непорожня — лише якщо дослівно є у відповіді."""
+    return not quote or quote in answer
+
+
 def main():
     name = sys.argv[1] if len(sys.argv) > 1 else "l09_labels"
     path = ROOT / "sets" / f"{name}.jsonl"
@@ -47,11 +57,19 @@ def main():
         sys.exit(f"немає label (розмітьте набір до прогону судді): {missing}")
 
     rows = []
+    n_calls = n_nonempty = n_bad = 0
     for c in cases:
         m = c["additional_metadata"]
         vs, quotes = [], []
         for _ in range(runs):
             r = judge(c["input"], c["answer_under_test"], m["rubric"], model, temp)
+            n_calls += 1
+            if r["quote"]:
+                n_nonempty += 1
+            if not quote_valid(r["quote"], c["answer_under_test"]):
+                n_bad += 1
+                print(f'  ! {c["id"]}: цитати немає у відповіді, {r["verdict"]} → BADQUOTE: {r["quote"][:80]!r}')
+                r["verdict"] = "BADQUOTE"
             vs.append(r["verdict"]); quotes.append(r["quote"])
         major = Counter(vs).most_common(1)[0][0]
         rows.append({"id": c["id"], "label": m["label"], "disputed": bool(m.get("disputed")),
@@ -64,7 +82,9 @@ def main():
     n = len(rows)
     stable = sum(r["stable"] for r in rows)
     agree = sum(r["agree"] for r in rows)
-    print(f"\nсамоузгодженість: {stable} з {n}")
+    print(f"\nцитата: непорожніх {n_nonempty} з {n_calls}, з них не дослівно у відповіді "
+          f"(BADQUOTE, рахується як промах) {n_bad}")
+    print(f"самоузгодженість: {stable} з {n}")
     p, lo, hi, h = wilson(agree, n)
     print(f"узгодженість:     {agree} з {n} = {p:.2f}, 95 % інтервал {lo:.2f}–{hi:.2f}  →  ±{h:.2f}")
     groups = {}
@@ -78,7 +98,9 @@ def main():
            "judge_model": model, "temperature": temp, "runs": runs,
            "ran_at": datetime.now(timezone.utc).isoformat(),
            "self_consistency": [stable, n], "agreement": [agree, n],
-           "agreement_wilson": [round(lo, 3), round(hi, 3)], "cases": rows}
+           "agreement_wilson": [round(lo, 3), round(hi, 3)],
+           "quote_check": {"calls": n_calls, "nonempty": n_nonempty, "badquote": n_bad},
+           "cases": rows}
     rep = ROOT / "reports"; rep.mkdir(exist_ok=True)
     f = rep / f"calibration-{name}-{time.strftime('%Y%m%dT%H%M%S')}.json"
     f.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
